@@ -1,0 +1,307 @@
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/playfair-display-bold.ttf') format('truetype');
+}
+/* The home and chat stylesheets are copied directly from the BU FAQ site. */
+.home-entry {
+  text-decoration: none;
+  margin-top: 4px;
+}
+
+.home-page header nav a,
+.student-page header nav a {
+  white-space: nowrap;
+}
+.student-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: #222;
+}
+.student-page main {
+  box-sizing: border-box;
+  width: min(100%, 1040px);
+}
+.student-page footer.section-dark-gray {
+  position: static;
+  margin-top: auto;
+  min-height: 34px;
+}
+.student-page h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.student-page h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.student-page button,
+.student-page select,
+.student-page input,
+.student-page textarea {
+  font: inherit;
+}
+.student-page :focus-visible,
+.home-page :focus-visible {
+  outline: 2px solid #3e5c7c;
+  outline-offset: 2px;
+}
+.student-page #question {
+  min-width: 0;
+}
+.student-page .chat-container {
+  height: clamp(230px, 46vh, 480px);
+  min-height: 0;
+}
+.student-page .message {
+  animation: appear 150ms ease-out;
+}
+.student-page .message .text {
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.student-page .message.bot .text {
+  background: #656363;
+  color: white;
+}
+.message .text a {
+  color: inherit;
+}
+.message .choices {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.message .choices button,
+.questions-tips button {
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.student-page #toggle-sidebar {
+  position: static;
+  display: block;
+  margin: 16px auto 0;
+  transform: none;
+}
+.student-page .sidebar {
+  box-sizing: border-box;
+  width: min(360px, 95vw);
+  height: auto;
+  bottom: 40px;
+  right: 0;
+  top: 68px;
+  align-items: stretch;
+  gap: 12px;
+  transform: translateX(calc(100% + 10px));
+  visibility: hidden;
+  transition:
+    transform 220ms ease-out,
+    visibility 220ms;
+}
+.student-page .sidebar.active {
+  visibility: visible;
+  transform: translateX(0);
+}
+.student-page .questions-tips {
+  box-sizing: border-box;
+  max-height: none;
+  font-size: 1rem;
+  padding: 12px;
+}
+.questions-tips button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-decoration: none;
+  border-bottom: 1px solid #ddd;
+}
+.questions-tips button:hover {
+  background: #f1f1f1;
+}
+.campus-heading,
+.toolbar,
+.record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.campus-heading h1 {
+  margin: 0;
+}
+.campus-heading label,
+.field {
+  display: grid;
+  gap: 6px;
+}
+.campus details {
+  margin-top: 16px;
+}
+.campus summary {
+  cursor: pointer;
+}
+.campus {
+  padding: clamp(18px, 4vw, 36px);
+}
+.demo-note {
+  color: #555;
+  margin: 14px 0 24px;
+}
+#panel {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  line-height: 1.5;
+}
+#panel > h2 {
+  margin-bottom: 16px;
+}
+.record {
+  padding: 15px 0;
+  border-bottom: 1px solid #ddd;
+}
+.record > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record p,
+.record h3 {
+  margin: 0;
+}
+.record p {
+  color: #555;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.campus button,
+.sidebar .toolbar button,
+.campus .button-link {
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+  padding: 7px 12px;
+  text-decoration: none;
+}
+.campus button.primary {
+  background: #222;
+  border-color: #222;
+  color: white;
+}
+.campus button:hover,
+.campus .button-link:hover {
+  background: #eee;
+  color: #111;
+}
+.campus form {
+  max-width: 580px;
+  display: grid;
+  gap: 14px;
+}
+.campus input:not([type='checkbox']),
+.campus select,
+.campus textarea,
+.sidebar select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: #fff;
+}
+.campus textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.campus .prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.campus .toolbar {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+.campus .toolbar select,
+.campus-heading select {
+  width: auto;
+}
+#notice {
+  margin: 0;
+}
+#notice:not(:empty) {
+  padding: 8px 0 14px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 640px) {
+  .student-page main {
+    margin: 14px auto;
+    padding: 14px;
+  }
+  .student-page header,
+  .home-page header {
+    padding: 10px;
+  }
+  .student-page header nav,
+  .home-page header nav {
+    display: flex;
+    justify-content: end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .student-page header nav a,
+  .home-page header nav a {
+    margin: 0;
+  }
+  .student-page .chat-container {
+    padding: 10px;
+    height: clamp(160px, 42dvh, 420px);
+  }
+  .student-page .message .text {
+    max-width: 78%;
+  }
+  .home-page .section {
+    height: auto;
+    min-height: 40vh;
+    padding: 30px 16px;
+  }
+  .home-page .first-section-text {
+    min-width: 0;
+  }
+  .campus-heading,
+  .record {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-page .message {
+    animation: none;
+  }
+  .student-page .sidebar {
+    transition: none;
+  }
+}

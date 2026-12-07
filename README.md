@@ -2,6 +2,12 @@
 
 This project is designed to help BU students ask and get answers to their questions efficiently. The system supports both **NLP-based** and **GPT-based** question answering. Users can register, log in, and start asking questions right away.
 
+## Student Personal Agent demo
+
+[Open the student agent](https://shuaijun-liu.github.io/BU-FAQ-Chatbot/) to try a personal campus workspace. The demo connects the FAQ conversation with a student profile, school applications, reimbursements, email, a weekly timetable, Canvas coursework and club events. Try “Give me my daily briefing.” Changes are saved in your browser with sample data.
+
+[Demo walkthrough, test instructions and release notes](docs/student-agent.md)
+
 ### 👍 Advisor
 | **Prof. Alex Elentukh** |
 |-------------------------|
