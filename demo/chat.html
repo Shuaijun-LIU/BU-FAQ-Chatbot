@@ -23,10 +23,10 @@
         <h1>Student Personal Agent</h1>
         <div class="chat-container" id="chatbox" role="log" aria-label="Conversation"></div>
         <form class="input-container" id="ask">
-            <input type="text" id="question" aria-label="Your question" placeholder="Send a message" autocomplete="off" required maxlength="1200">
-            <button class="send-btn" aria-label="Send"><img src="images/send-icon.png" alt=""></button>
+            <input disabled type="text" id="question" aria-label="Your question" placeholder="Send a message" autocomplete="off" required maxlength="1200">
+            <button disabled class="send-btn" aria-label="Send"><img src="images/send-icon.png" alt=""></button>
         </form>
-        <button type="button" id="toggle-sidebar" aria-controls="sidebar" aria-expanded="false">Get Some Advice</button>
+        <button disabled type="button" id="toggle-sidebar" aria-controls="sidebar" aria-expanded="false">Get Some Advice</button>
     </main>
     <aside class="sidebar" id="sidebar" aria-labelledby="advice-title" inert>
         <div class="toolbar"><h2 id="advice-title">Example Questions</h2><button id="close" aria-label="Close suggestions">Close</button></div>

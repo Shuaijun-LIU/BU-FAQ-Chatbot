@@ -227,4 +227,8 @@ message(
     (storageNotice ? ' ' + storageNotice : ''),
   [link('View upcoming dates', campusURL('agenda'))]
 );
+// Keep the form inert until the module has attached its submit handler.
+input.disabled = false;
+document.querySelector('.send-btn').disabled = false;
+toggle.disabled = false;
 loadFAQ();
