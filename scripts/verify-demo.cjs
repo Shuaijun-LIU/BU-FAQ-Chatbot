@@ -239,6 +239,12 @@ const server = http.createServer((req, res) => {
       .last()
       .getByText(/Film seminar/)
       .waitFor();
+    await ask('What dates are coming up on Canvas?');
+    await page
+      .locator('.message.bot')
+      .last()
+      .getByRole('link', { name: 'Project conference' })
+      .waitFor();
     await ask('Give me my daily briefing');
     await page
       .locator('.message.bot')

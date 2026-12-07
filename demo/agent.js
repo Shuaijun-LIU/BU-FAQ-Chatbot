@@ -11,6 +11,7 @@ export const prompts = [
   'Give me my daily briefing.',
   'What is coming up this week?',
   'What assignments are due?',
+  'What dates are coming up on Canvas?',
   'Show my unread email.',
   'What classes do I have tomorrow?',
   'Start a reimbursement.',
@@ -33,7 +34,10 @@ export function respond(input) {
     )
   ) {
     const unread = s.mail.filter((m) => m.folder === 'Inbox' && !m.read).length;
-    const next = agenda(s)[0];
+    const now = Date.now();
+    const next = agenda(s).find(
+      (e) => new Date(e.date + 'T' + e.time).getTime() >= now
+    );
     const pending = [...s.requests, ...s.expenses].filter((r) =>
       ['Submitted', 'In review'].includes(r.status)
     ).length;
@@ -45,7 +49,7 @@ export function respond(input) {
         ' at ' +
         next.time +
         '.'
-      : 'Your calendar is clear this week.';
+      : 'No more events in the next seven days.';
     return {
       text:
         event +
@@ -120,19 +124,27 @@ export function respond(input) {
     };
   }
   if (/canvas|assignment|homework|coursework|作业/.test(q)) {
+    const calendar = /date|calendar|upcoming|近期|日期/.test(q);
     const items = s.canvas
-      .filter((c) => c.kind === 'Assignment' && !c.done)
+      .filter((c) =>
+        calendar
+          ? !c.done && c.date >= day() && c.date < day(7)
+          : c.kind === 'Assignment' && !c.done
+      )
       .sort((a, b) => a.date.localeCompare(b.date));
     return {
       text:
         list(
-          'Open assignments:',
+          calendar ? 'Canvas dates this week:' : 'Open assignments:',
           items.map(
             (c) => c.title + ' · ' + dateLabel(c.date) + ' at ' + c.time
           )
-        ) || 'All assignments are marked done.',
+        ) ||
+        (calendar
+          ? 'No upcoming Canvas dates this week.'
+          : 'All assignments are marked done.'),
       links: [
-        ...items.slice(0, 2).map((c) => [c.title, 'canvas/' + c.id]),
+        ...items.slice(0, 3).map((c) => [c.title, 'canvas/' + c.id]),
         ['Open Canvas', 'canvas']
       ]
     };
