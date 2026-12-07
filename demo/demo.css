@@ -26,6 +26,9 @@
   box-sizing: border-box;
   width: min(100%, 1040px);
 }
+footer.section-dark-gray a {
+  color: inherit;
+}
 .student-page footer.section-dark-gray {
   position: static;
   margin-top: auto;

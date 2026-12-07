@@ -85,4 +85,14 @@ node scripts/verify-demo.cjs "$preview" "$preview/screenshots"
 
 日常维护在 master 的 demo 目录完成。构建输出的根目录直接包含 index.html、chat.html 和 campus.html；.nojekyll 用于按原样提供静态文件。gh-pages 的根目录是站点发布源，原 Express、MongoDB、上传样例和管理页面留在源码分支。
 
-更新时，从最新 master 构建至空目录，运行上面的端到端脚本，再把通过验证的产物同步到一个干净的 gh-pages 工作树，包括 .nojekyll、LICENSE 和字体许可证。检查差异后正常提交并推送；待 Pages 构建成功，复查首页、聊天深链接、静态 FAQ 及一项本地业务操作。回退时在 gh-pages 上用 git revert 回退相应发布提交并重新检查线上版本。源代码的修正另外在 master 保存。[GitHub Pages 官方发布说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+从干净的源码提交构建发布包，并把当时的提交写入底部 Source 链接。
+
+```bash
+release=$(mktemp -d)
+python3 scripts/build-demo.py "$release/BU-FAQ-Chatbot" --source-commit "$(git rev-parse HEAD)"
+node scripts/verify-demo.cjs "$release" "$release/screenshots"
+```
+
+将验证通过的产物同步到干净的 gh-pages 工作树。构建会随包复制 .nojekyll、LICENSE、NOTICE 和字体许可证。提交并推送后，等待 Pages 构建成功，再核对首页、聊天深链接、FAQ 和一项本地业务操作。回退时在 gh-pages 上用 git revert 回退对应发布提交，复测线上版本。源码修正在 master 保存。[GitHub Pages 官方发布说明](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+
+项目自有代码采用 AGPL-3.0-only。此前已按原许可发布的副本保留原有授权。Playfair Display 继续使用 SIL Open Font License 1.1；BU 标识及来源内容适用各自的权利条款。[许可证](../LICENSE) · [版权与第三方声明](../NOTICE)

@@ -1,13 +1,18 @@
 """Build a standalone GitHub Pages tree in a new or empty directory."""
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
-output = parser.parse_args().output.resolve()
+parser.add_argument("--source-commit", help="Full Git commit for the public source link")
+args = parser.parse_args()
+if args.source_commit and not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
+    parser.error("--source-commit requires a full Git commit SHA")
+output = args.output.resolve()
 if output.exists() and any(output.iterdir()):
     parser.error("Choose a new or empty output directory")
 
@@ -25,6 +30,17 @@ for filename in ("css/home.css", "css/chat.css", "images/bu-logo.gif",
     shutil.copy2(ROOT / "public" / filename, target)
 (output / "data").mkdir()
 shutil.copy2(faq, output / "data" / faq.name)
-shutil.copy2(ROOT / "LICENSE", output / "LICENSE")
+for filename in ("LICENSE", "NOTICE"):
+    shutil.copy2(ROOT / filename, output / filename)
+
+if args.source_commit:
+    source_link = 'href="https://github.com/Shuaijun-LIU/BU-FAQ-Chatbot'
+    for filename in ("index.html", "chat.html", "campus.html"):
+        page = output / filename
+        html = page.read_text(encoding="utf-8")
+        page.write_text(
+            html.replace(source_link + '"', f'{source_link}/tree/{args.source_commit}"'),
+            encoding="utf-8"
+        )
 (output / ".nojekyll").touch()
 print(f"Built {len(rows)} FAQs and the student demo at {output}")

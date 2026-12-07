@@ -155,8 +155,25 @@ const server = http.createServer((req, res) => {
     await follow('Read');
     await follow('Open related item');
     await has('Independent study');
+    await page.evaluate(() => {
+      const key = 'bu-faq.student-demo.v1';
+      const account = JSON.parse(localStorage.getItem(key));
+      const welcome = account.mail.find((mail) => mail.id === 'welcome');
+      welcome.from = 'legacy-sender@campus.example';
+      welcome.folder = 'Archive';
+      localStorage.setItem(key, JSON.stringify(account));
+    });
+    await go('mail/Archive');
+    await has('Welcome to the semester');
+    await follow('Read');
+    await has('From student-services@campus.example · To alex@campus.example');
+    await click('Move to inbox');
     await go('mail/welcome');
     await follow('Reply');
+    assert.equal(
+      await page.getByLabel('To', { exact: true }).inputValue(),
+      'student-services@campus.example'
+    );
     await fill('Message', 'Thanks for the schedule.');
     await click('Save draft');
     await follow('Edit');

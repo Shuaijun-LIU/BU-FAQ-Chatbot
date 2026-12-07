@@ -1,5 +1,6 @@
 // Shared by the conversation and campus pages. All dates use the browser's local calendar.
 export const STORE = 'bu-faq.student-demo.v1';
+const STUDENT_SERVICES_EMAIL = 'student-services@campus.example';
 export const sections = {
   agenda: 'Upcoming dates',
   account: 'My account',
@@ -116,7 +117,7 @@ function seed() {
       {
         id: 'welcome',
         folder: 'Inbox',
-        from: 'advisor@campus.example',
+        from: STUDENT_SERVICES_EMAIL,
         to: 'alex@campus.example',
         subject: 'Welcome to the semester',
         body: 'Your weekly class schedule is ready. Check your course meetings before the first session.',
@@ -150,6 +151,9 @@ function parseState(raw) {
     )
   )
     throw new Error('Saved demo data could not be read.');
+  // Existing demo accounts retain the welcome message's folder and read status.
+  const welcome = s.mail.find((message) => message.id === 'welcome');
+  if (welcome) welcome.from = STUDENT_SERVICES_EMAIL;
   return s;
 }
 let memory;
@@ -195,7 +199,7 @@ export function notify(s, subject, body, link) {
     s.mail.unshift({
       id: uid(),
       folder: 'Inbox',
-      from: 'student-services@campus.example',
+      from: STUDENT_SERVICES_EMAIL,
       to: s.profile.email,
       subject,
       body,
